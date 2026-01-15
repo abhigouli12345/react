@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EventPulse - Discover and track amazing events near you">
+  <title>EventPulse - Discover Events</title>
+  
+  <!-- CSS Files -->
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="layout.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body>
+  <!-- Page Wrapper -->
+  <div class="page-wrapper">
+    
+    <!-- ================================================================
+         HEADER
+         ================================================================ -->
+    <header class="site-header">
+      <div class="container header-container">
+        
+        <!-- Logo -->
+        <a href="index.html" class="header-logo">
+          <!-- Logo Icon (SVG placeholder) -->
+          <svg class="header-logo-icon" width="32" height="32" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+            <circle cx="16" cy="16" r="14" fill="currentColor" opacity="0.2"/>
+            <circle cx="16" cy="16" r="8" fill="currentColor"/>
+          </svg>
+          <span>EventPulse</span>
+        </a>
+        
+        <!-- Navigation (Desktop) -->
+        <nav class="header-nav" aria-label="Main navigation">
+          <a href="index.html" class="header-nav-link">Discover</a>
+          <a href="#" class="header-nav-link">My Events</a>
+          <a href="#" class="header-nav-link">Create Event</a>
+        </nav>
+        
+        <!-- Header Actions -->
+        <div class="header-actions">
+          <button type="button" class="btn btn-outline btn-sm">Log In</button>
+          <button type="button" class="btn btn-primary btn-sm">Sign Up</button>
+        </div>
+        
+      </div>
+    </header>
+
+    <!-- ================================================================
+         MAIN CONTENT
+         ================================================================ -->
+    <main class="page-content">
+      <div class="container main-layout">
+        
+        <!-- ============================================================
+             SIDEBAR - Filters
+             ============================================================ -->
+        <aside class="sidebar" aria-label="Event filters">
+          
+          <!-- Category Filter -->
+          <section class="sidebar-section">
+            <h3 class="sidebar-title">Categories</h3>
+            <div class="checkbox-group">
+              <label class="checkbox-label">
+                <input type="checkbox" name="category" value="music">
+                Music & Concerts
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="category" value="tech">
+                Tech & Innovation
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="category" value="food">
+                Food & Drink
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="category" value="sports">
+                Sports & Fitness
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="category" value="arts">
+                Arts & Culture
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="category" value="business">
+                Business & Networking
+              </label>
+            </div>
+          </section>
+          
+          <!-- Date Filter -->
+          <section class="sidebar-section">
+            <h3 class="sidebar-title">Date</h3>
+            <div class="form-group">
+              <label class="form-label" for="date-from">From</label>
+              <input type="date" id="date-from" class="form-input">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="date-to">To</label>
+              <input type="date" id="date-to" class="form-input">
+            </div>
+          </section>
+          
+          <!-- Location Filter -->
+          <section class="sidebar-section">
+            <h3 class="sidebar-title">Location</h3>
+            <div class="form-group">
+              <select id="location" class="form-select">
+                <option value="">All Locations</option>
+                <option value="new-york">New York, NY</option>
+                <option value="los-angeles">Los Angeles, CA</option>
+                <option value="chicago">Chicago, IL</option>
+                <option value="houston">Houston, TX</option>
+                <option value="miami">Miami, FL</option>
+                <option value="seattle">Seattle, WA</option>
+              </select>
+            </div>
+          </section>
+          
+          <!-- Apply Filters Button -->
+          <button type="button" class="btn btn-primary sidebar-btn">
+            Apply Filters
+          </button>
+          
+        </aside>
+
+        <!-- ============================================================
+             MAIN CONTENT - Events Grid
+             ============================================================ -->
+        <section class="main-content" aria-label="Events listing">
+          
+          <!-- Section Header -->
+          <header class="section-header">
+            <div>
+              <h1 class="section-title">Discover Events</h1>
+              <p class="section-subtitle">Find amazing events happening near you</p>
+            </div>
+          </header>
+          
+          <!-- Events Count -->
+          <p class="events-count">Showing 8 events</p>
+          
+          <!-- ============================================================
+               EMPTY STATE (Hidden by default - shown when no events)
+               Uncomment this section and hide .events-grid to display
+               ============================================================ -->
+          <!--
+          <div class="empty-state">
+            <svg class="empty-state-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+              <line x1="9" y1="16" x2="15" y2="16"></line>
+            </svg>
+            <h3 class="empty-state-title">No Events Found</h3>
+            <p class="empty-state-description">
+              We couldn't find any events matching your filters. 
+              Try adjusting your search criteria or check back later for new events.
+            </p>
+            <button type="button" class="btn btn-primary">Clear Filters</button>
+          </div>
+          -->
+          
+          <!-- Events Grid -->
+          <div class="events-grid">
+            
+            <!-- Event Card 1 -->
+            <article class="event-card">
+              <figure class="event-card-image">
+                <!-- Placeholder image using gradient -->
+                <img src="https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?w=400&h=225&fit=crop" alt="Summer Music Festival">
+                <span class="event-card-badge">
+                  <span class="badge badge-music">Music</span>
+                </span>
+              </figure>
+              <div class="event-card-content">
+                <h2 class="event-card-title">Summer Music Festival 2025</h2>
+                <div class="event-card-meta">
+                  <p class="event-card-date">
+                    <!-- Calendar Icon -->
+                    <svg class="event-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                      <line x1="16" y1="2" x2="16" y2="6"></line>
+                      <line x1="8" y1="2" x2="8" y2="6"></line>
+                      <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    <span>Jan 15, 2025 • 6:00 PM</span>
+                  </p>
+                  <p class="event-card-location">
+                    <!-- Location Icon -->
+                    <svg class="event-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                      <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    <span>Central Park, New York</span>
+                  </p>
+                </div>
+                <div class="event-card-actions">
+                  <a href="event.html" class="btn btn-primary">View Details</a>
+                  <button type="button" class="btn btn-outline">Save Event</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Event Card 2 -->
+            <article class="event-card">
+              <figure class="event-card-image">
+                <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=400&h=225&fit=crop" alt="Tech Conference 2025">
+                <span class="event-card-badge">
+                  <span class="badge badge-tech">Tech</span>
+                </span>
+              </figure>
+              <div class="event-card-content">
+                <h2 class="event-card-title">Tech Innovation Summit 2025</h2>
+                <div class="event-card-meta">
+                  <p class="event-card-date">
+                    <svg class="event-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                      <line x1="16" y1="2" x2="16" y2="6"></line>
+                      <line x1="8" y1="2" x2="8" y2="6"></line>
+                      <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    <span>Feb 8, 2025 • 9:00 AM</span>
+                  </p>
+                  <p class="event-card-location">
+                    <svg class="event-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                      <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    <span>Convention Center, San Francisco</span>
+                  </p>
+                </div>
+                <div class="event-card-actions">
+                  <a href="event.html" class="btn btn-primary">View Details</a>
+                  <button type="button" class="btn btn-outline">Save Event</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Event Card 3 -->
+            <article class="event-card">
+              <figure class="event-card-image">
+                <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&h=225&fit=crop" alt="Food and Wine Festival">
+                <span class="event-card-badge">
+                  <span class="badge badge-food">Food</span>
+                </span>
+              </figure>
+              <div class="event-card-content">
+                <h2 class="event-card-title">International Food & Wine Festival</h2>
+                <div class="event-card-meta">
+                  <p class="event-card-date">
+                    <svg class="event-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                      <line x1="16" y1="2" x2="16" y2="6"></line>
+                      <line x1="8" y1="2" x2="8" y2="6"></line>
+                      <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    <span>Mar 20, 2025 • 12:00 PM</span>
+                  </p>
+                  <p class="event-card-location">
+                    <svg class="event-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                      <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    <span>Napa Valley, California</span>
+                  </p>
+                </div>
+                <div class="event-card-actions">
+                  <a href="event.html" class="btn btn-primary">View Details</a>
+                  <button type="button" class="btn btn-outline">Save Event</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Event Card 4 -->
+            <article class="event-card">
+              <figure class="event-card-image">
+                <img src="data:image/jpeg;base64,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" alt="Marathon Event">
+                <span class="event-card-badge">
+                  <span class="badge badge-sports">Sports</span>
+                </span>
+              </figure>
+              <div class="event-card-content">
+                <h2 class="event-card-title">City Marathon 2025</h2>
+                <div class="event-card-meta">
+                  <p class="event-card-date">
+                    <svg class="event-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                      <line x1="16" y1="2" x2="16" y2="6"></line>
+                      <line x1="8" y1="2" x2="8" y2="6"></line>
+                      <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    <span>Apr 5, 2025 • 7:00 AM</span>
+                  </p>
+                  <p class="event-card-location">
+                    <svg class="event-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                      <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    <span>Downtown, Boston</span>
+                  </p>
+                </div>
+                <div class="event-card-actions">
+                  <a href="event.html" class="btn btn-primary">View Details</a>
+                  <button type="button" class="btn btn-outline">Save Event</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Event Card 5 -->
+            <article class="event-card">
+              <figure class="event-card-image">
+                <img src="https://images.unsplash.com/photo-1499364615650-ec38552f4f34?w=400&h=225&fit=crop" alt="Art Exhibition">
+                <span class="event-card-badge">
+                  <span class="badge badge-arts">Arts</span>
+                </span>
+              </figure>
+              <div class="event-card-content">
+                <h2 class="event-card-title">Modern Art Exhibition: New Horizons</h2>
+                <div class="event-card-meta">
+                  <p class="event-card-date">
+                    <svg class="event-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                      <line x1="16" y1="2" x2="16" y2="6"></line>
+                      <line x1="8" y1="2" x2="8" y2="6"></line>
+                      <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    <span>May 12, 2025 • 10:00 AM</span>
+                  </p>
+                  <p class="event-card-location">
+                    <svg class="event-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                      <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    <span>Metropolitan Museum, New York</span>
+                  </p>
+                </div>
+                <div class="event-card-actions">
+                  <a href="event.html" class="btn btn-primary">View Details</a>
+                  <button type="button" class="btn btn-outline">Save Event</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Event Card 6 -->
+            <article class="event-card">
+              <figure class="event-card-image">
+                <img src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=400&h=225&fit=crop" alt="Business Conference">
+                <span class="event-card-badge">
+                  <span class="badge badge-business">Business</span>
+                </span>
+              </figure>
+              <div class="event-card-content">
+                <h2 class="event-card-title">Startup Founders Summit</h2>
+                <div class="event-card-meta">
+                  <p class="event-card-date">
+                    <svg class="event-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                      <line x1="16" y1="2" x2="16" y2="6"></line>
+                      <line x1="8" y1="2" x2="8" y2="6"></line>
+                      <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    <span>Jun 22, 2025 • 8:30 AM</span>
+                  </p>
+                  <p class="event-card-location">
+                    <svg class="event-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                      <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    <span>Tech Hub, Austin</span>
+                  </p>
+                </div>
+                <div class="event-card-actions">
+                  <a href="event.html" class="btn btn-primary">View Details</a>
+                  <button type="button" class="btn btn-outline">Save Event</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Event Card 7 -->
+            <article class="event-card">
+              <figure class="event-card-image">
+                <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400&h=225&fit=crop" alt="Jazz Night">
+                <span class="event-card-badge">
+                  <span class="badge badge-music">Music</span>
+                </span>
+              </figure>
+              <div class="event-card-content">
+                <h2 class="event-card-title">Jazz Under the Stars</h2>
+                <div class="event-card-meta">
+                  <p class="event-card-date">
+                    <svg class="event-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                      <line x1="16" y1="2" x2="16" y2="6"></line>
+                      <line x1="8" y1="2" x2="8" y2="6"></line>
+                      <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    <span>Jul 18, 2025 • 8:00 PM</span>
+                  </p>
+                  <p class="event-card-location">
+                    <svg class="event-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                      <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    <span>Hollywood Bowl, Los Angeles</span>
+                  </p>
+                </div>
+                <div class="event-card-actions">
+                  <a href="event.html" class="btn btn-primary">View Details</a>
+                  <button type="button" class="btn btn-outline">Save Event</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Event Card 8 -->
+            <article class="event-card">
+              <figure class="event-card-image">
+                <img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=400&h=225&fit=crop" alt="Developer Workshop">
+                <span class="event-card-badge">
+                  <span class="badge badge-tech">Tech</span>
+                </span>
+              </figure>
+              <div class="event-card-content">
+                <h2 class="event-card-title">Full-Stack Development Workshop</h2>
+                <div class="event-card-meta">
+                  <p class="event-card-date">
+                    <svg class="event-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                      <line x1="16" y1="2" x2="16" y2="6"></line>
+                      <line x1="8" y1="2" x2="8" y2="6"></line>
+                      <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    <span>Aug 30, 2025 • 9:00 AM</span>
+                  </p>
+                  <p class="event-card-location">
+                    <svg class="event-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                      <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    <span>WeWork, Seattle</span>
+                  </p>
+                </div>
+                <div class="event-card-actions">
+                  <a href="event.html" class="btn btn-primary">View Details</a>
+                  <button type="button" class="btn btn-outline">Save Event</button>
+                </div>
+              </div>
+            </article>
+
+          </div>
+          
+        </section>
+
+      </div>
+    </main>
+
+    <!-- ================================================================
+         FOOTER
+         ================================================================ -->
+    <footer class="site-footer">
+      <div class="container footer-container">
+        
+        <!-- Footer Logo & Copyright -->
+        <div class="footer-brand">
+          <span class="footer-logo">
+            <svg width="24" height="24" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+              <circle cx="16" cy="16" r="14" fill="currentColor" opacity="0.2"/>
+              <circle cx="16" cy="16" r="8" fill="currentColor"/>
+            </svg>
+            <span>EventPulse</span>
+          </span>
+          <p class="footer-copyright">© 2025 EventPulse. All rights reserved.</p>
+        </div>
+        
+        <!-- Footer Navigation -->
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="#" class="header-nav-link">About</a>
+          <a href="#" class="header-nav-link">Privacy</a>
+          <a href="#" class="header-nav-link">Terms</a>
+          <a href="#" class="header-nav-link">Contact</a>
+        </nav>
+        
+      </div>
+    </footer>
+
+  </div>
+</body>
+</html>
